@@ -1,0 +1,2 @@
+Welcome to the LibraryLine wiki!
+This is a projected created to allow patrons to listen to stories and leave their own. This is done using a raspberry pi and an old style phone. I have used Crosley phones for this project and they have worked well.
