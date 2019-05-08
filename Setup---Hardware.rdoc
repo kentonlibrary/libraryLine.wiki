@@ -1,0 +1,22 @@
+= Use these instructions to setup a Library Line of your own.
+
+== Hardware setup
+1. Flash Raspbian Stretch Lite onto an SD using a program like balenaEtcher.
+
+2. Remove all of the circuit boards from inside the phone.  Leave the following pieces from the original phone:
+   a. Handset plug
+   b. The number keypad
+   c. The hook button
+
+3. Make the following modifications to the plastic body of the phone.
+   a. Drill two holes in the phone that would allow an LED through.
+   b. Cut a hole for the micro usb extender to fit into.
+   c. Expand the line in hole to fit the RJ45 panel jack.
+
+4. Connect the following items to the correct pins.
+   a. The rows for the button matrix to pins 2, 3, 4, and 17.
+   b. The columns for the button matrix to pins 27, 22, 10 and 9.
+   c. The power LED to any GND and 5V pin.
+   d. The status LED to and GND and pin 26.
+   e. The yellow wire from the handset jack connects to + on the audio out jack and black connects to - on audio out jack.
+   f. The red wire from the handset jack to + on the line in jack and the green connects to - on line in.
