@@ -48,8 +48,52 @@ $ cd /LibraryLine
 $ chmod 777 /LibraryLine
 ```
 
-6. Clone the git repo into the folder
+6. Clone the git repo into the folder.
 ```
 $ git clone https://github.com/kentonlibrary/libraryLine.git
 $ cd libraryLine
+```
+
+7. Create a Postresql database user.
+```
+sudo su postgres
+```
+
+***
+
+Create the new database.
+```
+$ createdb -O Postgres phone
+```
+Import the initial database then return to pi user.
+```
+$ psql phone < initialPhone.pgsql
+$ exit
+$ psql -d phone
+# \password postgres
+```
+set postgres password
+
+***
+
+8. Set the username and password in the settings file.
+```
+vim settings.py
+```
+Set the dbusername = postgres and dbpassword variables.
+Set the jasperURL variable to your reporting server URL.
+Set location to the name of the location you want reported to the reports server.
+
+9. In Django settings, set a SECRET_KEY variable
+[SECRET KEY GENERATOR](https://www.miniwebtool.com/django-secret-key-generator/)
+Set User to postgres and password.
+
+10.  Run database migrations.
+```
+$ python3 manage.py migrate
+```
+
+11. Make directory
+```
+$ sudo mkdir -p /share/mediaAssets
 ```
