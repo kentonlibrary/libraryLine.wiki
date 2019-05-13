@@ -97,3 +97,26 @@ $ python3 manage.py migrate
 ```
 $ sudo mkdir -p /share/mediaAssets
 ```
+
+12. Add dial.py and Django to startup.
+```
+$ crontab -e
+```
+Add the following to the bottom of the file then save.
+```
+@reboot sudo /LibraryLine/libraryLine/startupPhone.sh
+@reboot sudo /LibraryLine/libraryLine/startupDjango.sh
+```
+
+13. Have the Raspberry Pi auto login<br>
+    a. Type sudo raspi-config
+    b. Select "3 Boot Options"
+    c. Select "B1 Desktop / CLI"
+    d. Select "B2 Console Autologin"
+    e. Select "Finished"
+
+14. Set permissions.
+```
+chmod +x startupDjango.sh 
+chmod +x startupPhone.sh 
+```
