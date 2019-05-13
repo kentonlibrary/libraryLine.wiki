@@ -11,33 +11,27 @@ $ sudo apt-get upgrade
    a. python3<br>
    b. python3-pip<br>
    c. git<br>
-   d. psycopg2<br>
+   d. postgresql server<br> 
+   e. Vim
 
 ```
-$ sudo apt-get install python3
-$ sudo apt-get install python3-pip
-$ sudo apt-get install git-core
-$ sudo apt-get install postgresql postgresql-contrib
-$ sudo apt-get install python-distribute python-dev
-$ sudo apt-get install postgresql-server-dev-9.6 
+$ sudo apt-get install python3 python3-pip git-core postgresql postgresql-contrib postgresql-server-dev-9.6 vim
 ```
 
 3. Install the following programs using pip:<br>
    a. Django<br>
-   b. Raspberry Pi GPIO
-   c. Upgrade setup tools
+   b. Raspberry Pi GPIO<br>
+   c. Pad4Pi (Used for button matrix)<br>
+   d. Postgresql connector
+
 ```
-$ sudo pip3 install django
-$ sudo pip3 install RPi.GPIO
-$ sudo pip3 install psycopg2-binary
-$ sudo pip3 install pad4pi
+$ sudo pip3 install django RPi.GPIO psycopg2-binary pad4pi
 ```
 
 4. Run the following commands:
 ```
 $ sudo update-rc.d postgresql enable
 $ sudo service postgresql start
-$ mv dial_settings_template.py settings.py
 ```
 
 5. Create a directory in root to save all library line files. Give permission to everyone.
@@ -45,13 +39,14 @@ $ mv dial_settings_template.py settings.py
 ```
 $ sudo mkdir /LibraryLine
 $ cd /LibraryLine
-$ chmod 777 /LibraryLine
+$ sudo chmod 777 /LibraryLine
 ```
 
 6. Clone the git repo into the folder.
 ```
 $ git clone https://github.com/kentonlibrary/libraryLine.git
 $ cd libraryLine
+$ mv dial_settings_template.py settings.py
 ```
 
 7. Create a Postresql database user.
@@ -59,24 +54,24 @@ $ cd libraryLine
 sudo su postgres
 ```
 
-***
-
-Create the new database.
+8. Create the new database.
 ```
-$ createdb -O Postgres phone
+$ createdb -O postgres phone
 ```
 Import the initial database then return to pi user.
 ```
 $ psql phone < initialPhone.pgsql
-$ exit
 $ psql -d phone
 # \password postgres
 ```
 set postgres password
 
-***
+```
+# \q
+$ exit
+```
 
-8. Set the username and password in the settings file.
+9. Set the username and password in the settings file.
 ```
 vim settings.py
 ```
@@ -84,18 +79,13 @@ Set the dbusername = postgres and dbpassword variables.
 Set the jasperURL variable to your reporting server URL.
 Set location to the name of the location you want reported to the reports server.
 
-9. In Django settings, set a SECRET_KEY variable
+10. In Django settings, set a SECRET_KEY variable.  Located at library_line/settings.py
 [SECRET KEY GENERATOR](https://www.miniwebtool.com/django-secret-key-generator/)
 Set User to postgres and password.
 
-10.  Run database migrations.
+11.  Run database migrations.
 ```
 $ python3 manage.py migrate
-```
-
-11. Make directory
-```
-$ sudo mkdir -p /share/mediaAssets
 ```
 
 12. Add dial.py and Django to startup.
@@ -114,6 +104,7 @@ Add the following to the bottom of the file then save.
     c. Select "B1 Desktop / CLI"
     d. Select "B2 Console Autologin"
     e. Select "Finished"
+    f. Do not reboot.
 
 14. Set permissions.
 ```
