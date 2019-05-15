@@ -111,3 +111,14 @@ Add the following to the bottom of the file then save.
 chmod +x startupDjango.sh 
 chmod +x startupPhone.sh 
 ```
+
+15. Set the default audio card in alsa.<br>
+Find your desired card using
+```
+$ cat /proc/asound/cards
+```
+then create /etc/asound.conf with the following contents:
+```
+defaults.pcm.card 1
+defaults.ctl.card 1
+```
